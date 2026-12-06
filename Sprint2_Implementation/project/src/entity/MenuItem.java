@@ -55,4 +55,8 @@ public class MenuItem {
     public void setRestaurantId(int restaurantId) {
         this.restaurantId = restaurantId;
     }
+
+    public void updatePrice(double newPrice){
+        setPrice(newPrice);
+    }
 }

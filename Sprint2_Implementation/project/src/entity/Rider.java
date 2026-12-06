@@ -1,5 +1,7 @@
 package entity;
 
+import java.util.Objects;
+
 public class Rider extends Person{
     private int riderId;
     private String vehicleType;
@@ -45,4 +47,31 @@ public class Rider extends Person{
     public void setCurrentOrder(Order currentOrder) {
         this.currentOrder = currentOrder;
     }
+
+    // Business rule: A rider with status BUSY cannot accept a new order.
+    public void acceptOrder(Order order) {
+        Objects.requireNonNull(order, "Order must not be null.");
+        if (this.status == String.valueOf(RiderStatus.BUSY)) {
+            throw new IllegalStateException("Rider with status BUSY cannot accept a new order.");
+        }
+        if (this.status == String.valueOf(RiderStatus.OFFLINE)) {
+            throw new IllegalStateException("Offline rider cannot accept an order.");
+        }
+        this.currentOrder = order;
+        this.status = String.valueOf(RiderStatus.BUSY);
+    }
+
+    public void completeDelivery() {
+        if (this.currentOrder == null) {
+            throw new IllegalStateException("Rider has no active order to complete.");
+        }
+        Order finishedOrder = this.currentOrder;
+        this.currentOrder = null;
+        this.status = String.valueOf(RiderStatus.ONLINE);
+        if (finishedOrder.getStatus() != OrderStatus.DELIVERED) {
+            finishedOrder.markDelivered();
+        }
+    }
+
+
 }
