@@ -1,0 +1,61 @@
+package org.example.operations;
+
+import org.example.dao.CustomerServiceImpl;
+import org.example.entity.Customer;
+
+import java.util.List;
+import java.util.Scanner;
+
+public class CustomerOperation {
+    private static CustomerServiceImpl service = new CustomerServiceImpl();
+    public static void performOperation(Scanner sc){
+        boolean flag = true;
+        while(flag){
+            System.out.println("---- Customer Operation ----");
+            System.out.println("1. Display Customer By Id ");
+            System.out.println("2. Display All Customers ");
+            System.out.println("3. Add New Customer ");
+            System.out.println("4. Update Customer ");
+            System.out.println("5. Delete Customer");
+            System.out.println("6. Exit from the operation ");
+            System.out.println();
+            System.out.println("Enter the Choice : ");
+            int choice = Integer.parseInt(sc.nextLine());
+            switch(choice){
+                case 1 ->{
+                    System.out.println("Enter customer Id to fetch : ");
+                    int customerId = Integer.parseInt(sc.nextLine());
+                    Customer customer = service.getCustomerById(customerId);
+                    if(customer == null){
+                        System.out.println("No Customer Available");
+                    }else{
+                        System.out.println(stringFormat(customer));
+                    }
+                }
+                case 2->{
+                    System.out.println("All Customer Records ");
+                    List<Customer> customersList = service.getAllCustomers();
+                    if(customersList.isEmpty()){
+                        System.out.println("No Customers Available");
+                    }else{
+                        for(Customer customer:customersList){
+                            System.out.println(stringFormat(customer));
+                        }
+                    }
+                }
+                case 6 ->{
+                    System.out.println("Exit from the Customer Operation");
+                    flag = false;
+                }
+                default ->{
+                    System.out.println("Invalid Choice");
+                    flag = false;
+                }
+            }
+
+        }
+    }
+    public static String stringFormat(Customer customer){
+        return String.format("CustomerId : %d | FirstName : %s | LastName : %s | PhoneNumber : %s | Address : %s",customer.getCustomerId(),customer.getFirstName(),customer.getLastName(),customer.getPhone(),customer.getAddress());
+    }
+}
