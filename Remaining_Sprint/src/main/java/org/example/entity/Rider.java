@@ -16,6 +16,13 @@ public class Rider extends Person{
         this.currentOrder = currentOrder;
     }
 
+    public Rider(int riderId, String firstName, String lastName, String vehicleType, String status) {
+        super(firstName, lastName);
+        this.riderId = riderId;
+        this.vehicleType = vehicleType;
+        this.status = status;
+    }
+
     public int getRiderId() {
         return riderId;
     }

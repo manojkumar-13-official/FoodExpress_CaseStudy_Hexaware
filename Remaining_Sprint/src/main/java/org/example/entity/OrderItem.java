@@ -5,6 +5,7 @@ public class OrderItem {
     private int orderItemId;
     private int orderId;
     private MenuItem menuItem;
+    private int itemId;
     private int quantity;
 
     public OrderItem() {
@@ -15,10 +16,18 @@ public class OrderItem {
         this.quantity = quantity;
     }
 
+
     public OrderItem(int orderItemId, int orderId, MenuItem menuItem, int quantity) {
         this.orderItemId = orderItemId;
         this.orderId = orderId;
         this.menuItem = menuItem;
+        this.quantity = quantity;
+    }
+
+    public OrderItem(int orderItemId, int orderId, int itemId, int quantity) {
+        this.orderItemId = orderItemId;
+        this.orderId = orderId;
+        this.itemId = itemId;
         this.quantity = quantity;
     }
 
@@ -52,6 +61,14 @@ public class OrderItem {
 
     public void setQuantity(int quantity) {
         this.quantity = quantity;
+    }
+
+    public int getItemId() {
+        return itemId;
+    }
+
+    public void setItemId(int itemId) {
+        this.itemId = itemId;
     }
 
     public double subtotal() {

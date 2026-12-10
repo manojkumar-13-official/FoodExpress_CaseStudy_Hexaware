@@ -1,8 +1,7 @@
 package org.example.operations;
 
-import org.example.dao.CustomerServiceImpl;
+import org.example.dao.classes.CustomerServiceImpl;
 import org.example.entity.Customer;
-
 import java.util.List;
 import java.util.Scanner;
 
@@ -32,7 +31,7 @@ public class CustomerOperation {
                         System.out.println(stringFormat(customer));
                     }
                 }
-                case 2->{
+                case 2 ->{
                     System.out.println("All Customer Records ");
                     List<Customer> customersList = service.getAllCustomers();
                     if(customersList.isEmpty()){
@@ -42,6 +41,52 @@ public class CustomerOperation {
                             System.out.println(stringFormat(customer));
                         }
                     }
+                }
+                case 3 ->{
+                    System.out.println("Added Customer Details ");
+                    System.out.println("Enter Customer First Name : ");
+                    String firstName = sc.nextLine();
+                    System.out.println("Enter Customer Last Name : ");
+                    String lastName = sc.nextLine();
+                    System.out.println("Enter Customer PhoneNumber : ");
+                    String phone = sc.nextLine();
+                    System.out.println("Enter Customer Address : ");
+                    String address = sc.nextLine();
+                    Customer customer = new Customer(firstName,lastName,phone,address);
+                    System.out.println(service.addCustomer(customer));
+                }
+                case 4 -> {
+
+                    System.out.println("Enter Customer ID : ");
+                    int customerId = sc.nextInt();
+                    sc.nextLine();
+
+                    System.out.println("Enter First Name : ");
+                    String firstName = sc.nextLine();
+
+                    System.out.println("Enter Last Name : ");
+                    String lastName = sc.nextLine();
+
+                    System.out.println("Enter Phone : ");
+                    String phone = sc.nextLine();
+
+                    System.out.println("Enter Address : ");
+                    String address = sc.nextLine();
+
+                    Customer updateCustomer = new Customer(customerId, firstName, lastName, phone, address);
+
+                    Customer updated = service.updateCustomer(updateCustomer);
+
+                    if (updated != null) {
+                        System.out.println("Customer Updated Successfully");
+                    } else {
+                        System.out.println("Customer Not Updated");
+                    }
+                }
+                case 5->{
+                    System.out.println("Enter Customer Id to Delete : ");
+                    int deleteById = Integer.parseInt(sc.nextLine());
+                    System.out.println(service.deleteCustomer(deleteById));
                 }
                 case 6 ->{
                     System.out.println("Exit from the Customer Operation");

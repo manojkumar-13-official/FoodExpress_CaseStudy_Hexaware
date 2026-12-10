@@ -6,7 +6,7 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
-class Order {
+public class Order {
     private int orderId;
     private int customerId;
     private int restaurantId;
@@ -33,7 +33,7 @@ class Order {
         this.totalAmount = calculateTotal();
     }
 
-    public Order(int orderId, int customerId, int restaurantId, Integer riderId,
+    public Order(int orderId, int customerId, int restaurantId, int riderId,
                  LocalDateTime orderDate, OrderStatus status, double totalAmount) {
         setOrderId(orderId);
         setCustomerId(customerId);
@@ -80,11 +80,11 @@ class Order {
         this.restaurantId = restaurantId;
     }
 
-    public Integer getRiderId() {
+    public int getRiderId() {
         return riderId;
     }
 
-    public void setRiderId(Integer riderId) {
+    public void setRiderId(int riderId) {
         this.riderId = riderId;
     }
 
@@ -173,7 +173,7 @@ class Order {
     // Business rule: assignRider() must reject a rider who is already BUSY.
     public void assignRider(Rider rider) {
         Objects.requireNonNull(rider, "Rider must not be null.");
-        if (rider.getStatus() == String.valueOf(RiderStatus.BUSY)) {
+        if (Objects.equals(rider.getStatus(), String.valueOf(RiderStatus.BUSY))) {
             throw new IllegalStateException("Cannot assign a rider who is already BUSY.");
         }
         rider.acceptOrder(this);

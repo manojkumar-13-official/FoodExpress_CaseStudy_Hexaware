@@ -22,6 +22,16 @@ public class Restaurant {
         setCurrentQueueSize(0);
     }
 
+    public Restaurant(int restaurantId,String name, String cuisine, String city, int capacityPerHour) {
+        setRestaurantId(restaurantId);
+        setName(name);
+        setCuisine(cuisine);
+        setCity(city);
+        setCapacityPerHour(capacityPerHour);
+        setCurrentQueueSize(0);
+    }
+
+
     public Restaurant(int restaurantId, String name, String cuisine, String city,
                       int capacityPerHour, int currentQueueSize) {
         setRestaurantId(restaurantId);
