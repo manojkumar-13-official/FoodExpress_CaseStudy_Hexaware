@@ -17,7 +17,7 @@ public class OrderServiceImpl implements OrderService {
 
         try (Connection con = DBConnectionUtil.getConnection()) {
 
-            String sql = "select * from orders where orderId = ?";
+            String sql = "select * from order where orderId = ?";
             PreparedStatement ps = con.prepareStatement(sql);
             ps.setInt(1, orderId);
 
@@ -48,7 +48,7 @@ public class OrderServiceImpl implements OrderService {
 
         try (Connection con = DBConnectionUtil.getConnection()) {
 
-            String sql = "select * from orders";
+            String sql = "select * from order";
             PreparedStatement ps = con.prepareStatement(sql);
             ResultSet rs = ps.executeQuery();
 
@@ -79,7 +79,7 @@ public class OrderServiceImpl implements OrderService {
 
         try (Connection con = DBConnectionUtil.getConnection()) {
 
-            String sql = "insert into orders(customerId, restaurantId, riderId, orderDate, status, totalAmount) values (?, ?, ?, ?, ?, ?)";
+            String sql = "insert into order(customerId, restaurantId, riderId, orderDate, status, totalAmount) values (?, ?, ?, ?, ?, ?)";
 
             PreparedStatement ps = con.prepareStatement(sql);
 
@@ -104,7 +104,7 @@ public class OrderServiceImpl implements OrderService {
 
         try (Connection con = DBConnectionUtil.getConnection()) {
 
-            String sql = "update orders set customerId = ?, restaurantId = ?, riderId = ?, orderDate = ?, status = ?, totalAmount = ? where orderId = ?";
+            String sql = "update order set customerId = ?, restaurantId = ?, riderId = ?, orderDate = ?, status = ?, totalAmount = ? where orderId = ?";
 
             PreparedStatement ps = con.prepareStatement(sql);
 

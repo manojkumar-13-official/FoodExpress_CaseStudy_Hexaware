@@ -1,6 +1,6 @@
 package org.example.main;
 
-import org.example.operations.CustomerOperation;
+import org.example.operations.*;
 import org.example.util.DBConnectionUtil;
 
 import java.sql.Connection;
@@ -37,6 +37,21 @@ public class FoodExpressMain {
                 switch(option){
                     case 1 ->{
                         CustomerOperation.performOperation(sc);
+                    }
+                    case 2->{
+                        RestaurantOperation.performOperation(sc);
+                    }
+                    case 3->{
+                        MenuItemOperation.performOperation(sc);
+                    }
+                    case 4->{
+                        RiderOperation.performOperation(sc);
+                    }
+                    case 5 ->{
+                        OrderOperation.performOperation(sc);
+                    }
+                    case 6->{
+                        OrderItemOperation.performOperation(sc);
                     }
                     case 10 ->{
                         System.out.println("Exit from th operations");
