@@ -33,6 +33,16 @@ public class Order {
         this.totalAmount = calculateTotal();
     }
 
+    public Order(int customerId, int restaurantId, int riderId,
+                 LocalDateTime orderDate, OrderStatus status, double totalAmount) {
+        setCustomerId(customerId);
+        setRestaurantId(restaurantId);
+        this.riderId = riderId;
+        this.orderDate = orderDate != null ? orderDate : LocalDateTime.now();
+        setStatus(status != null ? status : OrderStatus.PLACED);
+        setTotalAmount(totalAmount);
+    }
+
     public Order(int orderId, int customerId, int restaurantId, int riderId,
                  LocalDateTime orderDate, OrderStatus status, double totalAmount) {
         setOrderId(orderId);

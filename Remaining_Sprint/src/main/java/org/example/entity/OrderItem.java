@@ -11,18 +11,24 @@ public class OrderItem {
     public OrderItem() {
     }
 
-    public OrderItem(MenuItem menuItem, int quantity) {
-        this.menuItem = menuItem;
-        this.quantity = quantity;
-    }
+//    public OrderItem(MenuItem menuItem, int quantity) {
+//        this.menuItem = menuItem;
+//        this.quantity = quantity;
+//    }
 
-
-    public OrderItem(int orderItemId, int orderId, MenuItem menuItem, int quantity) {
-        this.orderItemId = orderItemId;
+    public OrderItem(int orderId,int itemId, int quantity) {
         this.orderId = orderId;
-        this.menuItem = menuItem;
+        this.itemId = itemId;
         this.quantity = quantity;
     }
+
+
+//    public OrderItem(int orderItemId, int orderId, MenuItem menuItem, int quantity) {
+//        this.orderItemId = orderItemId;
+//        this.orderId = orderId;
+//        this.menuItem = menuItem;
+//        this.quantity = quantity;
+//    }
 
     public OrderItem(int orderItemId, int orderId, int itemId, int quantity) {
         this.orderItemId = orderItemId;
