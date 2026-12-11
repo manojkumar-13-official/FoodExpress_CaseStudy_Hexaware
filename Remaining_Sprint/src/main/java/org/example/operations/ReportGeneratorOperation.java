@@ -64,8 +64,7 @@ public class ReportGeneratorOperation {
 
                         for (Map.Entry<Integer, Long> entry : result) {
                             System.out.println(
-                                    "RestaurantId : " + entry.getKey()
-                                            + " | Total Orders : " + entry.getValue()
+                                    "RestaurantId : " + entry.getKey() + " | Total Orders : " + entry.getValue()
                             );
                         }
                     }
