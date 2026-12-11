@@ -1,5 +1,6 @@
 package org.example.entity;
 
+import java.time.LocalDateTime;
 import java.util.Objects;
 
 public class Rider extends Person{
@@ -7,6 +8,7 @@ public class Rider extends Person{
     private String vehicleType;
     private String status;
     private Order currentOrder;
+    private LocalDateTime availableSince;
 
     public Rider(String firstName, String lastName, String vehicleType, String status) {
         super(firstName, lastName);
@@ -72,6 +74,14 @@ public class Rider extends Person{
         }
         this.currentOrder = order;
         this.status = String.valueOf(RiderStatus.BUSY);
+    }
+
+    public LocalDateTime getAvailableSince() {
+        return availableSince;
+    }
+
+    public void setAvailableSince(LocalDateTime availableSince) {
+        this.availableSince = availableSince;
     }
 
     public void completeDelivery() {

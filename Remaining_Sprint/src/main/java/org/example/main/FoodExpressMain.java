@@ -1,16 +1,33 @@
 package org.example.main;
 
+import org.example.dao.classes.OrderItemServiceImpl;
+import org.example.dao.classes.OrderServiceImpl;
+import org.example.dao.classes.RiderServiceImpl;
+import org.example.entity.Order;
+import org.example.entity.OrderItem;
+import org.example.entity.Rider;
 import org.example.operations.*;
 import org.example.util.DBConnectionUtil;
 
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.List;
 import java.util.Scanner;
 
 public class FoodExpressMain {
     static Connection con = null;
     static Scanner sc = new Scanner(System.in);
     static void main() {
+        OrderServiceImpl orderService = new OrderServiceImpl();
+        OrderItemServiceImpl orderItemService = new OrderItemServiceImpl();
+        RiderServiceImpl riderService = new RiderServiceImpl();
+
+        List<Order> ordersList = orderService.getAllOrders();
+
+        List<OrderItem> orderItemsList = orderItemService.getAllOrderItems();
+
+        List<Rider> ridersList = riderService.getAllRiders();
+
         try{
             con = DBConnectionUtil.getConnection();
 
@@ -49,6 +66,9 @@ public class FoodExpressMain {
                     }
                     case 5 ->{
                         OrderOperation.performOperation(sc);
+                    }
+                    case 8 ->{
+                        ReportGeneratorOperation.performOperation(sc,ordersList,orderItemsList,ridersList);
                     }
                     case 6->{
                         OrderItemOperation.performOperation(sc);

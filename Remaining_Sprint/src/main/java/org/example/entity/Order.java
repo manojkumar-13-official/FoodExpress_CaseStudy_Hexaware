@@ -18,6 +18,7 @@ public class Order {
     private OrderStatus status;
     private double totalAmount;
     private final List<OrderItem> items = new ArrayList<>();
+    private LocalDateTime deliveredAt;
 
     public Order(Customer customer, Restaurant restaurant, List<OrderItem> initialItems) {
         setCustomer(customer);
@@ -154,6 +155,14 @@ public class Order {
 
     public List<OrderItem> getItems() {
         return Collections.unmodifiableList(items);
+    }
+
+    public LocalDateTime getDeliveredAt() {
+        return deliveredAt;
+    }
+
+    public void setDeliveredAt(LocalDateTime deliveredAt) {
+        this.deliveredAt = deliveredAt;
     }
 
     public void addItem(OrderItem item) {
